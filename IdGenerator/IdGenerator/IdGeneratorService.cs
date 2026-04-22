@@ -15,7 +15,7 @@ public static class IdGeneratorService
         lock (Lock) {
             var partDatetime = DateTime.Now;
 
-            if (ActualizeState(partDatetime)) {
+            if (partDatetime.IsReset()) {
                 s_counter = 0;
             } else if (s_counter >= idLimit) {
                 return IdGeneratorResult.CreateError();
@@ -30,7 +30,7 @@ public static class IdGeneratorService
     }
 
     /// <summary> Актуализация состояния </summary>
-    private static bool ActualizeState(DateTime newState)
+    private static bool IsReset(this DateTime newState)
     {
         var truncatedNow = TruncateToSeconds(newState).Ticks;
 
