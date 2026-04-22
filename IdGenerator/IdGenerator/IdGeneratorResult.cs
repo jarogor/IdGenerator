@@ -1,8 +1,6 @@
 namespace IdGenerator.IdGenerator;
 
-/// <summary>
-/// Результат генерации идентификатора
-/// </summary>
+/// <summary> Результат генерации идентификатора </summary>
 public sealed class IdGeneratorResult
 {
     /// <summary> Признак ошибки </summary>
